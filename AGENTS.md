@@ -13,7 +13,7 @@ Pi extension that shows subscription usage for Claude Code and GitHub Copilot.
 
 ## Layout
 
-- `src/index.ts`: pi wiring (`/usage` command, widget, events).
+- `src/index.ts`: pi wiring (`/usage` command, footer status, events).
 - `src/core.ts`: pure logic (model → provider, response → rows, formatting).
 - `src/claude.ts`, `src/copilot.ts`: credential reading and HTTP fetch.
 - `src/cache.ts`: per-provider TTL cache.

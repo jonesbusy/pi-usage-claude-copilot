@@ -5,7 +5,7 @@ import {
 	formatBar,
 	formatDuration,
 	formatReport,
-	formatWidget,
+	formatStatus,
 	parseClaudeUsage,
 	parseCopilotUser,
 	providerForModel,
@@ -86,10 +86,23 @@ describe("formatting", () => {
 		assert.equal(formatDuration(125 * 60_000), "2h05m");
 		assert.equal(formatDuration(26 * 3_600_000), "1d2h");
 	});
-	it("formats the widget", () => {
-		const report = { provider: "claude" as const, rows: [{ label: "5h", percent: 50, resetsAt: "2026-12-07T12:00:00Z" }] };
-		assert.equal(formatWidget(report, NOW), "Claude: 5h ████░░░░ 50% ↻ 2h00m");
-		assert.equal(formatWidget({ provider: "copilot", rows: [], error: "not logged in" }), "Copilot: not logged in");
+	it("formats the footer status", () => {
+		const claude = {
+			provider: "claude" as const,
+			rows: [
+				{ label: "5h", percent: 7 },
+				{ label: "7d", percent: 95 },
+				{ label: "Extra", percent: 1 },
+			],
+		};
+		assert.equal(formatStatus(claude), "Claude 5h ░░░░░ 7% 7d █████ 95%");
+		assert.equal(
+			formatStatus(claude, (level, text) => `<${level}>${text}`),
+			"Claude 5h <ok>░░░░░ 7% 7d <high>█████ 95%",
+		);
+		assert.equal(formatStatus({ provider: "copilot", rows: [{ label: "Premium", percent: 72 }] }), "Copilot ████░ 72%");
+		assert.equal(formatStatus({ provider: "copilot", rows: [{ label: "Premium", detail: "unlimited" }] }), "Copilot Premium ∞");
+		assert.equal(formatStatus({ provider: "copilot", rows: [], error: "HTTP 401" }), "Copilot ⚠ HTTP 401");
 	});
 	it("formats the report", () => {
 		const text = formatReport(

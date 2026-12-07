@@ -7,7 +7,9 @@ A [pi](https://github.com/earendil-works/pi) extension that shows subscription u
 
 ## Features
 
-- A widget above the editor showing usage for the current model's provider. Hidden for other providers.
+- A compact status in pi's footer for the current model's provider, colored green/yellow/red (≥70%, ≥90%). Hidden for other providers.
+  - Claude: `Claude 5h ▓░░░░ 7% 7d ▓░░░░ 14%`
+  - Copilot: `Copilot █░░░░ 25%`
 - `/usage` prints a report for both providers (plan, bars, reset times, inline errors).
 - Results are cached for 60 seconds.
 

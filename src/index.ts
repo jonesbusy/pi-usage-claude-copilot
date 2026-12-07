@@ -3,9 +3,20 @@ import { Box, Text } from "@earendil-works/pi-tui";
 import { TtlCache } from "./cache.ts";
 import { fetchClaudeUsage } from "./claude.ts";
 import { fetchCopilotUsage } from "./copilot.ts";
-import { formatReport, formatWidget, type ProviderId, providerForModel, type UsageReport } from "./core.ts";
+import {
+	formatReport,
+	formatStatus,
+	type Level,
+	type ProviderId,
+	providerForModel,
+	type UsageReport,
+} from "./core.ts";
 
-const WIDGET_ID = "usage-claude-copilot";
+const STATUS_ID = "usage-claude-copilot";
+const LEVEL_COLORS = { ok: "success", warn: "warning", high: "error", error: "error" } as const satisfies Record<
+	Level,
+	string
+>;
 const ENTRY_TYPE = "usage-claude-copilot-report";
 const CACHE_TTL_MS = 60_000;
 
@@ -36,20 +47,24 @@ export default function usageExtension(pi: ExtensionAPI) {
 		);
 
 	let generation = 0;
-	async function refreshWidget(ctx: ExtensionContext, provider = providerForModel(ctx.model?.provider)) {
+	async function refreshStatus(ctx: ExtensionContext, provider = providerForModel(ctx.model?.provider)) {
 		if (!ctx.hasUI) return;
 		const current = ++generation;
 		if (!provider) {
-			ctx.ui.setWidget(WIDGET_ID, undefined);
+			ctx.ui.setStatus(STATUS_ID, undefined);
 			return;
 		}
 		const report = await load(provider);
 		if (current !== generation) return;
-		ctx.ui.setWidget(WIDGET_ID, [formatWidget(report)]);
+		const theme = ctx.ui.theme;
+		ctx.ui.setStatus(
+			STATUS_ID,
+			formatStatus(report, (level, text) => theme.fg(LEVEL_COLORS[level], text)),
+		);
 	}
 
 	const safeRefresh = (ctx: ExtensionContext, provider?: ProviderId) => {
-		refreshWidget(ctx, provider).catch(() => {});
+		refreshStatus(ctx, provider).catch(() => {});
 	};
 
 	pi.on("session_start", (_event, ctx) => safeRefresh(ctx));

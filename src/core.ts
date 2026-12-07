@@ -164,11 +164,34 @@ function formatRow(row: UsageRow, now: number, barWidth: number): string {
 	return parts.join(" ");
 }
 
-/** One-line widget text for the current provider. */
-export function formatWidget(report: UsageReport, now = Date.now()): string {
-	const name = PROVIDER_LABELS[report.provider];
-	if (report.error) return `${name}: ${report.error}`;
-	return `${name}: ${report.rows.map((row) => formatRow(row, now, 8)).join(" · ")}`;
+export type Level = "ok" | "warn" | "high" | "error";
+
+export function levelFor(percent: number): Level {
+	return percent >= 90 ? "high" : percent >= 70 ? "warn" : "ok";
+}
+
+/** Short status label used in the footer, so it does not repeat the provider shown next to the model. */
+const STATUS_LABELS: Record<ProviderId, string> = { claude: "Claude", copilot: "Copilot" };
+
+/**
+ * Compact footer text: one gauge per window that has a percentage.
+ * `paint` colors a segment by level (identity when no theme is available).
+ */
+export function formatStatus(
+	report: UsageReport,
+	paint: (level: Level, text: string) => string = (_level, text) => text,
+): string {
+	const name = STATUS_LABELS[report.provider];
+	if (report.error) return `${name} ${paint("error", `⚠ ${report.error}`)}`;
+	const gauges = report.rows
+		.filter((row) => row.percent !== undefined || row.detail === "unlimited")
+		.filter((row) => report.provider !== "claude" || row.label === "5h" || row.label === "7d")
+		.map((row) => {
+			if (row.percent === undefined) return `${row.label} ∞`;
+			const gauge = paint(levelFor(row.percent), `${formatBar(row.percent, 5)} ${Math.round(row.percent)}%`);
+			return report.provider === "claude" ? `${row.label} ${gauge}` : gauge;
+		});
+	return gauges.length ? `${name} ${gauges.join(" ")}` : name;
 }
 
 /** Multi-line report for /usage. */
