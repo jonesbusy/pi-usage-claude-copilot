@@ -1,5 +1,5 @@
 {
-  "name": "pi-usage-claude-copilot",
+  "name": "@jonesbusy/pi-usage-claude-copilot",
   "version": "0.0.1",
   "description": "Pi extension showing Claude Code and GitHub Copilot subscription usage",
   "type": "module",
