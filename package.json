@@ -1,6 +1,7 @@
 {
   "name": "pi-usage-claude-copilot",
-  "version": "0.1.0",
+  "version": "0.0.1",
+  "private": true,
   "description": "Pi extension showing Claude Code and GitHub Copilot subscription usage",
   "type": "module",
   "license": "MIT",
@@ -10,7 +11,6 @@
     "url": "git+https://github.com/jonesbusy/pi-usage-claude-copilot.git"
   },
   "keywords": [
-    "pi-package",
     "pi-extension",
     "claude",
     "copilot",

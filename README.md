@@ -16,7 +16,7 @@ A [pi](https://github.com/earendil-works/pi) extension that shows subscription u
 ## Install
 
 ```sh
-pi install git:github.com/jonesbusy/pi-usage-claude-copilot@v0.1.0
+pi install git:github.com/jonesbusy/pi-usage-claude-copilot@v0.0.1
 ```
 
 For development, install from a local checkout (loaded in place):
