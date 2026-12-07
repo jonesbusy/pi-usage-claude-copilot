@@ -1,0 +1,49 @@
+{
+  "name": "pi-usage-claude-copilot",
+  "version": "0.1.0",
+  "description": "Pi extension showing Claude Code and GitHub Copilot subscription usage",
+  "type": "module",
+  "license": "MIT",
+  "author": "Valentin Delaye",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonesbusy/pi-usage-claude-copilot.git"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "claude",
+    "copilot",
+    "usage"
+  ],
+  "files": [
+    "src",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test 'test/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "changelogPath": "CHANGELOG.md"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@earendil-works/pi-tui": "1.8.0",
+    "@types/node": "^24.0.0",
+    "typescript": "7.0.2"
+  }
+}
