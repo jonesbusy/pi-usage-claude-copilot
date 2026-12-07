@@ -1,0 +1,9 @@
+{
+  "account": {
+    "uuid": "00000000-0000-0000-0000-000000000000"
+  },
+  "organization": {
+    "organization_type": "claude_pro",
+    "rate_limit_tier": "default_claude_ai"
+  }
+}
