@@ -45,5 +45,5 @@ jobs:
             exit 1
           fi
 
-      - name: Publish to npm
-        run: npm publish --provenance --access public
+      - name: Stage publish to npm
+        run: npm stage publish --provenance --access public
